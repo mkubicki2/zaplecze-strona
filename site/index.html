@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Zaplecze, opieka IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, calm and trustworthy: a local tradesman's sign done by a good studio
+   IDEA the back room of a small office: the cabinet where the backups live, door open
+   PICTURE cutaway of an office: desk and monitor, server cabinet with a shield, a locked cloud above; copies flow desk -> cabinet -> cloud (3-2-1)
+   COLOUR ice ground, deep ink, one hot pink for what matters (prices, the call to action, the copy route)
+   TYPE Space Grotesk 500/700 + Inter
+   LAYOUT laptop: title and offer across the top, the scene full width beneath; phone: title, scene, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f5fa);--soft:light-dark(#4a6470,#9fbac4);--pink:#ff2e7e;--panel:light-dark(#ffffff,#0b3242);--line:light-dark(#b9dbe6,#1d4b5c);--deep:#06222e;--ice:#dff1f7}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:20px}
+h3{font-size:21px;font-weight:500}
+p{margin:0 0 12px;max-width:66ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:16px}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px;display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:28px;height:28px}
+nav ul{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--soft);font-weight:600}
+nav ul a:hover{color:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-top:12px}
+.lead{font-size:18px;color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.fig{position:relative;height:clamp(260px,34vw,420px);margin-top:28px;border-radius:18px;overflow:hidden;background:var(--deep)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:15px;color:var(--soft)}
+.legend b{color:var(--ink)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pink);margin-right:8px;vertical-align:1px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.pillar{display:flex;flex-direction:column;gap:10px}
+.pillar svg{width:44px;height:44px}
+.price{font-family:"Space Grotesk",sans-serif;font-size:30px;font-weight:700;color:var(--pink);white-space:nowrap}
+.price small{font-size:15px;color:var(--soft);font-weight:500}
+.card ul,.pillar ul{margin:4px 0 0;padding-left:20px}
+.card li,.pillar li{margin-bottom:6px}
+.who{color:var(--soft);font-size:15px}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.dark{background:var(--deep);color:var(--ice)}
+.dark .soft{color:#9fbac4}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:0;margin:0}
+.steps li{list-style:none;border-top:3px solid var(--pink);padding-top:14px}
+.steps li b{display:block;font-family:"Space Grotesk",sans-serif;font-size:19px;margin-bottom:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px}
+.quote{margin-top:clamp(28px,4vw,56px)}
+.quote h2{font-size:clamp(30px,4.4vw,52px);max-width:22ch;margin-bottom:28px}
+.quote h2 span{color:var(--pink)}
+.quote-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 56px;align-items:end}
+.when{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.when li{border-top:2px solid #1d4b5c;padding-top:10px;color:#cfe6ee}
+.quote-cta p{font-size:18px;color:#fff}
+.quote .btn.main{border-color:var(--pink)}
+.bonus{background:#c8104f;color:#fff}
+.bonus .note{color:#ffe1ec}
+.bonus-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:28px}
+.bonus-head p{margin:0;font-size:17px}
+.bonus h2{margin:10px 0 0}
+.badge{display:inline-block;background:var(--deep);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.trades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.trade{background:#fff;color:var(--deep);border-radius:16px;padding:22px}
+.trade h3{margin-bottom:10px}
+.trade ul{margin:0;padding-left:18px}
+.trade li{margin-bottom:6px}
+.bonus-foot{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px 40px;align-items:center;margin-top:28px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.mini li{border-top:3px solid #fff;padding-top:10px}
+.mini b{display:block}
+.bonus .price{color:#fff}
+.bonus .price small,.bonus .who{color:#ffe1ec}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
+details p{margin-top:10px}
+footer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.contact{background:var(--panel);color:var(--ink);border-radius:16px;padding:24px}
+.contact dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:0}
+.contact dt{color:var(--soft)}
+.contact dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.led{animation:blink 2.4s infinite}
+@keyframes flow{to{stroke-dashoffset:-44}}
+.route{animation:flow 2.2s linear infinite}
+@media (prefers-reduced-motion:reduce){.led,.route{animation:none}}
+@media(max-width:1000px){.trades{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.top,.two,.grid2,.bonus-head,.bonus-foot,footer{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.quote-row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.trades,.mini,.when{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}nav ul{gap:4px 16px}}
+</style>
+</head>
+<body>
+
+<header class="band" style="padding-bottom:0">
+ <div class="wrap">
+  <nav>
+   <a class="logo" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="2" width="18" height="24" rx="3" fill="currentColor"/><rect x="8" y="6" width="12" height="3" rx="1" fill="var(--bg)"/><rect x="8" y="12" width="12" height="3" rx="1" fill="var(--bg)"/><circle cx="17" cy="21" r="2" fill="#ff2e7e"/></svg>Zaplecze</a>
+   <ul>
+    <li><a href="#co-robie">Co robię</a></li>
+    <li><a href="#pakiety">Pakiety</a></li>
+    <li><a href="#ai">AI w biurze</a></li>
+    <li><a href="#jak">Jak to działa</a></li>
+    <li><a href="#pytania">Pytania</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+   </ul>
+  </nav>
+  <div class="top" id="top">
+   <div>
+    <h1>Kopie zapasowe, bezpieczeństwo i pomoc IT dla małych biur</h1>
+   </div>
+   <div>
+    <p class="lead">Dbam o to, żeby Wasze dane przetrwały awarię, kradzież laptopa i atak ransomware, a komputery po prostu działały. Za stałą miesięczną kwotę.</p>
+    <div class="cta"><a class="btn main" href="#kontakt">Umów bezpłatny przegląd</a><a class="btn" href="#pakiety">Zobacz ceny</a></div>
+   </div>
+  </div>
+  <div class="fig" id="scene" role="img" aria-label="Biuro w przekroju: komputer na biurku, szafa z serwerem kopii z tarczą i zamknięta na kłódkę chmura. Kopia płynie z komputera do szafy, a stamtąd zaszyfrowana do chmury."></div>
+  <div class="legend"><span><b>Kopia 1</b> na komputerze</span><span><b>Kopia 2</b> na serwerze w biurze</span><span><b>Kopia 3</b> zaszyfrowana poza biurem</span></div>
+ </div>
+</header>
+
+<section class="band dark quote" aria-labelledby="dwa-rodzaje">
+ <div class="wrap">
+  <h2 id="dwa-rodzaje">Są dwa rodzaje firm: te, które robią kopie zapasowe, i te, które zaczną je robić. <span>Dzień po awarii.</span></h2>
+  <div class="quote-row">
+   <ul class="when">
+    <li>Rano komputer nie wstaje. Dysk padł, a z nim wszystkie pliki.</li>
+    <li>Ktoś kliknął link w mailu „od kuriera” i wirus zaszyfrował dokumenty.</li>
+    <li>Kawa na laptopie albo burza, która spaliła komputer i router.</li>
+    <li>Pracownik skasował folder z fakturami i opróżnił kosz.</li>
+   </ul>
+   <div class="quote-cta">
+    <p>To nie jest pytanie „czy”, tylko „kiedy”. W której grupie jest Wasze biuro?</p>
+    <a class="btn main" href="#kontakt">Sprawdźmy za darmo</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="co-robie">
+ <div class="wrap">
+  <h2>Trzy rzeczy, które robię dobrze</h2>
+  <div class="grid3">
+   <div class="pillar">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="6" width="32" height="32" rx="6" fill="#ff2e7e"/><rect x="12" y="13" width="20" height="4" rx="2" fill="#fff"/><rect x="12" y="20" width="20" height="4" rx="2" fill="#fff"/><rect x="12" y="27" width="12" height="4" rx="2" fill="#fff"/></svg>
+    <h3>Kopie zapasowe</h3>
+    <ul>
+     <li>Zasada 3-2-1: trzy kopie, dwa nośniki, jedna poza biurem</li>
+     <li>Kopia poza biurem szyfrowana przed wysłaniem, klucz zostaje u Was</li>
+     <li>Kopie, których ransomware nie skasuje</li>
+     <li>Próba odtworzenia co kwartał, z wynikiem na piśmie</li>
+     <li>Kopia poczty i plików z Microsoft 365 albo Google</li>
+    </ul>
+   </div>
+   <div class="pillar">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4 L38 10 V22 C38 32 31 38 22 41 C13 38 6 32 6 22 V10 Z" fill="#ff2e7e"/><path d="M14 22 L20 28 L30 16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h3>Bezpieczeństwo</h3>
+    <ul>
+     <li>Logowanie dwuskładnikowe do poczty i chmury</li>
+     <li>Szyfrowanie dysków laptopów na wypadek kradzieży</li>
+     <li>Aktualizacje i ochrona antywirusowa pilnowane centralnie</li>
+     <li>Osobna sieć Wi-Fi dla gości, VPN do pracy z domu</li>
+     <li>Odcięcie dostępów byłym pracownikom tego samego dnia</li>
+    </ul>
+   </div>
+   <div class="pillar">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="#ff2e7e"/><path d="M22 12 V22 L29 26" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h3>Wsparcie</h3>
+    <ul>
+     <li>Jedna osoba, która zna Wasze biuro. Bez infolinii</li>
+     <li>Pomoc zdalna pn–pt 16–20 i w soboty 9–13</li>
+     <li>Gdy biuro stoi: odpowiedź tego samego dnia</li>
+     <li>Monitoring, który zgłasza problem, zanim go zauważycie</li>
+     <li>Spis sprzętu, kont i haseł zawsze do Waszej dyspozycji</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="pakiety" style="padding-top:0">
+ <div class="wrap">
+  <h2>Dwa pakiety, stała cena co miesiąc</h2>
+  <div class="grid2">
+   <article class="card">
+    <h3>Opieka IT Podstawowa</h3>
+    <div class="who">do 5 stanowisk</div>
+    <div class="price">od 500 zł <small>/ mies.</small></div>
+    <ul>
+     <li>Kopie zapasowe 3-2-1 z próbą odtworzenia co kwartał</li>
+     <li>Aktualizacje, antywirus i szyfrowanie laptopów</li>
+     <li>Logowanie dwuskładnikowe do poczty</li>
+     <li>Monitoring z alertami i VPN do pracy z domu</li>
+     <li>Pomoc zdalna pn–pt 16–20 i w soboty 9–13</li>
+    </ul>
+   </article>
+   <article class="card">
+    <h3>Opieka IT Rozszerzona</h3>
+    <div class="who">6–15 stanowisk</div>
+    <div class="price">od 1000 zł <small>/ mies.</small></div>
+    <ul>
+     <li>Wszystko z pakietu Podstawowego</li>
+     <li>Serwer lub dysk sieciowy (NAS) w biurze</li>
+     <li>Sieć i Wi-Fi z osobną siecią dla gości</li>
+     <li>Konta i uprawnienia pracowników, porządek w folderach</li>
+     <li>Wizyta na miejscu raz w miesiącu i raport co kwartał</li>
+    </ul>
+   </article>
+  </div>
+  <p class="note">Ceny są orientacyjne i zależą od liczby stanowisk i stanu sprzętu. Wdrożenie jednorazowo od 1000 zł. Sprzęt i licencje kupujecie na siebie, bez mojej marży. Dokładną kwotę dostajecie po bezpłatnym przeglądzie.</p>
+ </div>
+</section>
+
+<section class="band bonus" id="ai">
+ <div class="wrap">
+  <div class="bonus-head">
+   <div>
+    <div class="badge">Bonus dla klientów opieki IT</div>
+    <h2>AI, które odrabia nudną robotę w Waszym biurze</h2>
+   </div>
+   <p>Nie gotowy czat dla wszystkich, tylko automatyzacja ustawiona pod Waszą branżę i Wasze dokumenty. Zaczynamy od jednej czynności, która zjada najwięcej godzin, i robimy z niej pracę na kilka kliknięć. Działa na serwerze w biurze, więc dokumenty klientów nie trafiają do zewnętrznych usług.</p>
+  </div>
+  <div class="trades">
+   <article class="trade">
+    <h3>Kancelaria</h3>
+    <ul>
+     <li>Streszczenie umowy z listą terminów i kar</li>
+     <li>Szkic wezwania lub odpowiedzi na podstawie akt</li>
+     <li>Szukanie w archiwum spraw pytaniem, nie słowem</li>
+    </ul>
+   </article>
+   <article class="trade">
+    <h3>Biuro rachunkowe</h3>
+    <ul>
+     <li>Faktury z maila rozpoznane i opisane do księgowania</li>
+     <li>Lista braków w dokumentach klienta na koniec miesiąca</li>
+     <li>Gotowe odpowiedzi na powtarzalne pytania klientów</li>
+    </ul>
+   </article>
+   <article class="trade">
+    <h3>Gabinet</h3>
+    <ul>
+     <li>Notatka z wizyty uporządkowana z dyktowania</li>
+     <li>Przypomnienia i odpowiedzi dla pacjentów</li>
+     <li>Szukanie w procedurach i cennikach</li>
+    </ul>
+   </article>
+   <article class="trade">
+    <h3>Firma budowlana i nieruchomości</h3>
+    <ul>
+     <li>Dane z ofert i kosztorysów w PDF prosto do Excela</li>
+     <li>Porównanie ofert podwykonawców w jednej tabeli</li>
+     <li>Opisy ogłoszeń i maile do klientów w Waszym stylu</li>
+    </ul>
+   </article>
+  </div>
+  <div class="bonus-foot">
+   <ol class="mini">
+    <li><b>Pokaz na Waszych dokumentach</b> zanim cokolwiek kupicie</li>
+    <li><b>Jedna automatyzacja</b> na start, dopracowana do końca</li>
+    <li><b>Kolejne</b>, gdy pierwsza oszczędza czas</li>
+   </ol>
+   <div class="bonus-price">
+    <div class="price">od 8000 zł <small>wdrożenie</small></div>
+    <div class="who">plus sprzęt po kosztach, opieka od 300 zł / mies. Pokaz bezpłatny dla klientów opieki IT.</div>
+   </div>
+  </div>
+  <p class="note">AI przygotowuje szkice i wyciąga dane. Ostateczną decyzję i podpis zawsze zostawia człowiekowi.</p>
+ </div>
+</section>
+
+<section class="band dark" id="jak">
+ <div class="wrap">
+  <h2>Jak to działa</h2>
+  <ol class="steps">
+   <li><b>Bezpłatny przegląd</b><span class="soft">60 minut. Sprawdzam kopie, hasła, aktualizacje i sieć. Dostajecie listę ryzyk od najpoważniejszego.</span></li>
+   <li><b>Plan i stała cena</b><span class="soft">Jedna kwota miesięcznie. Bez liczenia godzin i niespodzianek na rachunku.</span></li>
+   <li><b>Wdrożenie</b><span class="soft">Zwykle 1–2 tygodnie, wieczorami i w soboty, żeby nie przerywać Wam pracy.</span></li>
+   <li><b>Opieka</b><span class="soft">Kopie i aktualizacje pilnuje automat, a ja sprawdzam alerty codziennie.</span></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="pytania">
+ <div class="wrap two">
+  <div>
+   <h2>Kto to robi</h2>
+   <p>Administrator systemów z 7-letnim doświadczeniem w utrzymaniu systemów o podwyższonych wymaganiach bezpieczeństwa: klastry wysokiej dostępności, szyfrowanie, monitoring, audyty.</p>
+   <p>Mieszkam w Zielonce, więc do biur w okolicy dojeżdżam szybko. Pracuję z biurami z Zielonki, Marek, Ząbek, Kobyłki, Wołomina i wschodniej Warszawy, a zdalnie z całej Polski.</p>
+  </div>
+  <div>
+   <h2>Pytania</h2>
+   <details><summary>Mamy już kopię na dysku USB. To nie wystarczy?</summary><p>Dysk podpięty na stałe zaszyfruje ransomware razem z komputerem, a pożar czy kradzież zabierze oba naraz. Dlatego jedna kopia zawsze leży poza biurem i jest odporna na skasowanie.</p></details>
+   <details><summary>Czy kopia w chmurze jest bezpieczna?</summary><p>Pliki są szyfrowane na Waszym serwerze, zanim wyjdą z biura. Dostawca chmury widzi tylko zaszyfrowane dane, a klucz zostaje u Was i w spisie haseł.</p></details>
+   <details><summary>Kiedy jesteś dostępny?</summary><p>Zgłoszenia przyjmuję całą dobę mailem. Pracuję pn–pt 16–20 i w soboty 9–13. Gdy biuro stoi, odpowiadam tego samego dnia i naprawiam zdalnie wieczorem.</p></details>
+   <details><summary>Czy muszę wymieniać komputery?</summary><p>Zwykle nie. Na przeglądzie powiem, co działa, a co warto wymienić, i dlaczego.</p></details>
+   <details><summary>Jak długo trwa umowa?</summary><p>Na czas nieokreślony z miesięcznym wypowiedzeniem. Przy odejściu dostajecie wszystkie hasła i dokumentację.</p></details>
+  </div>
+ </div>
+</section>
+
+<footer class="band dark" id="kontakt">
+ <div class="wrap" style="display:contents">
+  <div>
+   <h2>Zacznijmy od bezpłatnego przeglądu</h2>
+   <p class="soft">Godzina w Waszym biurze albo zdalnie. Dostajecie listę ryzyk i wycenę, bez zobowiązań.</p>
+  </div>
+  <div class="contact">
+   <dl>
+    <dt>Kontakt</dt><dd>telefon i e-mail wkrótce</dd>
+    <dt>Obszar</dt><dd>Zielonka i okolice, zdalnie cała Polska</dd>
+    <dt>Godziny</dt><dd>pn–pt 16–20, sob 9–13</dd>
+   </dl>
+  </div>
+ </div>
+</footer>
+
+<script>
+{
+const s=document.getElementById('scene');
+const NS='http://www.w3.org/2000/svg';
+const svg=document.createElementNS(NS,'svg');
+s.appendChild(svg);
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;
+ const floor=H*0.82;
+ const narrow=W<560;
+ const deskX=narrow?W*0.05:W*0.1, deskW=narrow?W*0.44:W*0.32;
+ const cabW=narrow?W*0.26:Math.min(W*0.15,180), cabH=floor-H*0.26, cabX=narrow?W*0.56:W*0.5, cabY=floor-cabH;
+ const deskTop=floor-H*0.34;
+ const monW=deskW*0.48, monH=monW*0.62, monX=deskX+deskW*0.26, monY=deskTop-monH-H*0.05;
+ const cr=Math.min(W,H)*(narrow?0.07:0.075), cx=narrow?W*0.84:W*0.8, cy=H*0.27;
+ let units='';
+ const n=narrow?5:6, uh=(cabH-28)/n;
+ for(let i=0;i<n;i++){
+  const y=cabY+14+i*uh;
+  units+=`<rect x="${cabX+10}" y="${y}" width="${cabW-20}" height="${uh-6}" rx="3" fill="#123b4b"/>`+
+  `<rect x="${cabX+16}" y="${y+uh*0.3}" width="${(cabW-20)*0.45}" height="3" rx="1.5" fill="#2a5a6c"/>`+
+  `<circle class="led" style="animation-delay:${(i*0.37)%2}s" cx="${cabX+cabW-24}" cy="${y+(uh-6)/2}" r="3.2" fill="${i%3===1?'#ff2e7e':'#7fe0c6'}"/>`;
+ }
+ const p1=`M ${monX+monW} ${monY+monH*0.5} C ${monX+monW+W*0.08} ${monY+monH*0.5}, ${cabX-W*0.06} ${cabY+cabH*0.25}, ${cabX} ${cabY+cabH*0.25}`;
+ const p2=`M ${cabX+cabW/2} ${cabY-50} C ${cabX+cabW/2} ${cy-cr*0.2}, ${cx-cr*2.4} ${cy+cr*0.4}, ${cx-cr*1.65} ${cy+cr*0.4}`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=`
+ <defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b3242"/><stop offset="1" stop-color="#06222e"/></linearGradient>
+  <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe9f6"/><stop offset="1" stop-color="#7cc7df"/></linearGradient>
+ </defs>
+ <rect width="${W}" height="${H}" fill="url(#wall)"/>
+ <rect x="0" y="${floor}" width="${W}" height="${H-floor}" fill="#0e3a4b"/>
+ <rect x="0" y="${floor}" width="${W}" height="3" fill="#1d4b5c"/>
+ <rect x="${W*0.03}" y="${H*0.08}" width="${narrow?W*0.86:W*0.66}" height="${floor-H*0.08}" fill="none" stroke="#1d4b5c" stroke-width="2" stroke-dasharray="6 8" rx="10"/>
+ <path class="route" d="${p1}" fill="none" stroke="#ff2e7e" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+ <path class="route" d="${p2}" fill="none" stroke="#ff2e7e" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+ <g>
+  <circle cx="${cx-cr*0.9}" cy="${cy+cr*0.3}" r="${cr*0.7}" fill="#dff1f7"/>
+  <circle cx="${cx}" cy="${cy}" r="${cr}" fill="#dff1f7"/>
+  <circle cx="${cx+cr*0.95}" cy="${cy+cr*0.35}" r="${cr*0.65}" fill="#dff1f7"/>
+  <rect x="${cx-cr*1.6}" y="${cy+cr*0.35}" width="${cr*3.2}" height="${cr*0.65}" rx="${cr*0.3}" fill="#dff1f7"/>
+  <rect x="${cx-cr*0.38}" y="${cy+cr*0.05}" width="${cr*0.76}" height="${cr*0.6}" rx="4" fill="#ff2e7e"/>
+  <path d="M ${cx-cr*0.22} ${cy+cr*0.05} V ${cy-cr*0.2} A ${cr*0.22} ${cr*0.22} 0 0 1 ${cx+cr*0.22} ${cy-cr*0.2} V ${cy+cr*0.05}" fill="none" stroke="#ff2e7e" stroke-width="4"/>
+ </g>
+ <ellipse cx="${deskX+deskW/2}" cy="${floor+6}" rx="${deskW*0.55}" ry="6" fill="#041a23"/>
+ <rect x="${deskX}" y="${deskTop}" width="${deskW}" height="12" rx="3" fill="#dff1f7"/>
+ <rect x="${deskX}" y="${deskTop+12}" width="${deskW}" height="4" fill="#9fbac4"/>
+ <rect x="${deskX+12}" y="${deskTop+16}" width="10" height="${floor-deskTop-16}" fill="#9fbac4"/>
+ <rect x="${deskX+deskW-22}" y="${deskTop+16}" width="10" height="${floor-deskTop-16}" fill="#7f9aa5"/>
+ <rect x="${monX+monW*0.45}" y="${monY+monH}" width="${monW*0.1}" height="${deskTop-monY-monH}" fill="#9fbac4"/>
+ <rect x="${monX+monW*0.3}" y="${deskTop-4}" width="${monW*0.4}" height="4" rx="2" fill="#9fbac4"/>
+ <rect x="${monX}" y="${monY}" width="${monW}" height="${monH}" rx="6" fill="#dff1f7"/>
+ <rect x="${monX+6}" y="${monY+6}" width="${monW-12}" height="${monH-12}" rx="3" fill="url(#scr)"/>
+ <rect x="${monX+14}" y="${monY+16}" width="${(monW-28)*0.7}" height="5" rx="2.5" fill="#06222e" opacity=".55"/>
+ <rect x="${monX+14}" y="${monY+28}" width="${(monW-28)*0.9}" height="5" rx="2.5" fill="#06222e" opacity=".3"/>
+ <rect x="${monX+14}" y="${monY+40}" width="${(monW-28)*0.55}" height="5" rx="2.5" fill="#06222e" opacity=".3"/>
+ <rect x="${deskX+deskW*0.06}" y="${deskTop-16}" width="${deskW*0.16}" height="16" rx="2" fill="#ffffff" opacity=".85"/>
+ <rect x="${deskX+deskW*0.08}" y="${deskTop-24}" width="${deskW*0.13}" height="8" rx="2" fill="#bfe9f6"/>
+ <ellipse cx="${cabX+cabW/2}" cy="${floor+6}" rx="${cabW*0.65}" ry="6" fill="#041a23"/>
+ <rect x="${cabX}" y="${cabY}" width="${cabW}" height="${cabH}" rx="8" fill="#0b2c3a" stroke="#dff1f7" stroke-width="3"/>
+ <rect x="${cabX+cabW-6}" y="${cabY+6}" width="3" height="${cabH-12}" fill="#1d4b5c"/>
+ ${units}
+ <g transform="translate(${cabX+cabW/2-14},${cabY-46})">
+  <path d="M14 0 L28 6 V18 C28 28 21 34 14 37 C7 34 0 28 0 18 V6 Z" fill="#ff2e7e"/>
+  <path d="M8 18 L12.5 23 L20.5 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>`;
+};
+const ro=new ResizeObserver(draw);
+ro.observe(s);
+}
+</script>
+</body>
+</html>

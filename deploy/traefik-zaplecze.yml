@@ -1,0 +1,12 @@
+# Strona Zaplecze (CT114 na moxik2), dodane 2026-12-06 przez Claude Code
+http:
+  routers:
+    zaplecze:
+      rule: "Host(`zaplecze.koteuaki.cc`)"
+      entryPoints: ["web"]
+      service: zaplecze_svc
+  services:
+    zaplecze_svc:
+      loadBalancer:
+        servers:
+          - url: "http://192.168.100.62:80"

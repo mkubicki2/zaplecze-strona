@@ -1,0 +1,34 @@
+# Zaplecze - strona
+
+Strona oferty „Zaplecze": kopie zapasowe, bezpieczeństwo i wsparcie IT dla małych biur, z AI w biurze jako bonusem.
+Jeden statyczny plik HTML, bez builda i bez zależności (poza fontami Google).
+
+Na żywo: https://zaplecze.koteuaki.cc (oznaczona `noindex` do czasu podania prawdziwych danych kontaktowych).
+
+## Struktura
+| Ścieżka | Co to jest |
+|---|---|
+| `site/index.html` | cała strona (HTML, CSS, rysunek SVG generowany w JS) |
+| `deploy/nginx-zaplecze.conf` | konfiguracja nginx w kontenerze (`/etc/nginx/sites-available/zaplecze`) |
+| `deploy/traefik-zaplecze.yml` | trasa Traefika (`/etc/traefik/conf.d/zaplecze.yml` na CT105) |
+| `deploy/deploy.sh` | wgrywa `site/index.html` na serwer i sprawdza stronę publicznie |
+
+## Gdzie to działa
+```
+Internet -> Cloudflare (tunel, zaplecze.koteuaki.cc)
+         -> Traefik (CT105 na moxik, 127.0.0.1:80)
+         -> nginx (CT114 "zaplecze" na moxik2, 192.168.100.62:80)
+```
+- CT114: Debian 13, 1 rdzeń, 512 MB RAM, dysk 4 GB, unprivileged, onboot.
+- Pliki strony: `/var/www/zaplecze/`. Poprzednia wersja po każdym wdrożeniu: `/var/www/zaplecze/.index.html.prev`.
+- Hostname w tunelu Cloudflare jest ustawiony w panelu Zero Trust (Networks -> Tunnels -> Public Hostname -> `http://127.0.0.1:80`).
+
+## Zmiana strony
+1. Edytuj `site/index.html` i obejrzyj lokalnie w przeglądarce.
+2. `sh deploy/deploy.sh`
+3. Commit i push.
+
+## Do zrobienia przed startem
+- Nazwa firmy i własna domena (zamiast `zaplecze.koteuaki.cc`).
+- Telefon i e-mail w sekcji Kontakt, potem usunięcie `<meta name="robots" content="noindex, nofollow">`.
+- Włączenie „Always Use HTTPS" w Cloudflare.
