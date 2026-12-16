@@ -32,7 +32,9 @@ Nowa kampania na kolejne spotkanie: GoPhish -> Campaigns -> Copy (te same: szabl
    - logowanie na nieistniejące konto i „brute force” (zgadywanie hasła),
    - pliki faktur zmienione i usunięte (monitorowanie plików),
    - **RANSOMWARE: masowe szyfrowanie plików** (reguła 100201, poziom 14).
-4. Puenta: „Ten alert dostaję ja, nie Wy. W wersji produkcyjnej komputer jest automatycznie odcinany od sieci, zanim zaszyfruje serwer.”
+   Sprawdzone 2026-12-16: 21x nieistniejący użytkownik, 1x brute force (5712), 12x plik usunięty, 10x „podejrzany plik zaszyfrowany”, 2x RANSOMWARE (poziom 14).
+4. Bonus do pokazania: Wazuh -> Configuration Assessment. „Komputer biura” ma 45% zgodności z benchmarkiem CIS i listę konkretnych rzeczy do poprawy. Dobre wejście do oferty Start.
+5. Puenta: „Ten alert dostaję ja, nie Wy. W wersji produkcyjnej komputer jest automatycznie odcinany od sieci, zanim zaszyfruje serwer.”
 5. Po pokazie: `ssh root@192.168.100.29 /root/zaplecze-demo/reset.sh` (przywraca faktury).
 
 ## Uczciwie, czego demo nie pokazuje
