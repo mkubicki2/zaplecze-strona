@@ -1,10 +1,10 @@
 # Oferta: Zaplecze - bezpieczeństwo IT na autopilocie dla małych biur (nazwa robocza)
 
-Dla kogo: kancelarie, biura rachunkowe, gabinety, małe firmy (2-15 stanowisk). Zielonka, Marki, Ząbki, Kobyłka, Wołomin, wschodnia Warszawa; zdalnie cała Polska.
+Dla kogo: kancelarie, biura rachunkowe, gabinety, małe i średnie firmy (2-30 stanowisk; powyżej 10 stanowisk także jako dodatkowa warstwa bezpieczeństwa obok dziennego wsparcia IT). Zielonka, Marki, Ząbki, Kobyłka, Wołomin, wschodnia Warszawa; zdalnie cała Polska.
 
 Jedno zdanie: Zabezpieczam biuro raz porządnie, a potem automatyczny nadzór pilnuje go codziennie: wykrywa podejrzane logowania i ataki, sam instaluje aktualizacje, testuje kopie zapasowe. Co miesiąc dostajecie raport na jedną stronę, co zostało zatrzymane.
 
-Pozycjonowanie: nie „informatyk od drukarek” ani sam backup, tylko bezpieczeństwo i automatyzacja. Backup jest jednym z elementów, nie produktem.
+Pozycjonowanie: nie tylko „informatyk od drukarek” (choć z codziennymi kłopotami też pomagam zdalnie wieczorem), ale przede wszystkim bezpieczeństwo, nieusuwalne kopie i automatyzacja. Backup jest jednym z elementów, nie jedynym produktem. W mniejszych biurach (do 5-6 stanowisk) możliwy lekki start bez obowiązkowego zakupu NAS-a za 2500 zł (kopia na dysk + szyfrowana chmura z object lock), a wdrożenie Start można rozłożyć na raty.
 
 ## Produkty (ceny startowe, netto = brutto przy działalności nierejestrowanej)
 | Produkt | Typ | Cena | Zawiera |
@@ -53,8 +53,9 @@ Uczciwie: AI robi szkice i wyciąga dane, decyzję i podpis zostawia człowiekow
 - (NIE podawać na stronie: poświadczeń, ABW, nazwy pracodawcy, LI.)
 
 ## Uczciwie
-- Alerty zbierane całą dobę, reakcja pn-pt 16-20 i sob 9-13; krytyczne (np. szyfrowanie plików) - automatyczna izolacja komputera, kontakt tego samego dnia. Bez dyżurów nocnych.
-- Lokalne AI jest słabsze od ChatGPT/Claude. Dobre do streszczeń, szukania w dokumentach, szkiców. Słabe do skomplikowanych analiz prawnych i liczenia.
+- Alerty zbierane całą dobę, reakcja pn-pt 16-20 i sob 9-13; krytyczne (np. podejrzenie ransomware) - blokada procesu przez ochronę punktu końcowego + pilny alert i kontakt tego samego dnia (bez ryzykownego, w pełni automatycznego odcinania sieci w dzień, które przy fałszywym alarmie mogłoby zablokować pracę biura). Bez dyżurów nocnych.
+- Lokalne AI jest słabsze od ChatGPT/Claude. Dobre do streszczeń, szukania w dokumentach, szkiców. Słabe do skomplikowanych analiz prawnych i liczenia. Na rynku lokalnym szybciej sprzedają się lekkie automatyzacje procesów (n8n od 3000 zł) niż ciężkie serwery z lokalnym GPU.
+- Przed wejściem do obcych kancelarii/biur rachunkowych: gotowy wzór umowy powierzenia danych (RODO) i OC zawodowe IT.
 
 ## Do uzupełnienia przed startem
 - Nazwa (sprawdzić CEIDG/KRS i domenę), telefon, e-mail, domena.
