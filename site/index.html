@@ -938,6 +938,14 @@ input[type="range"]::-moz-range-thumb {
   background: var(--paper-2);
   border-top: 1px solid var(--line);
 }
+.about-band h2 {
+  font-size: clamp(32px, 3.8vw, 48px);
+  font-weight: 800;
+  line-height: 1.06;
+  margin-bottom: 18px;
+}
+.about-band h2 .em { color: var(--accent); }
+.hero .about-grid { margin-bottom: clamp(32px, 4vw, 48px); }
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
@@ -1102,7 +1110,7 @@ footer.band {
 </head>
 <body>
 
-<div class="topbar">
+<div class="topbar" id="top">
   <div class="wrap topbar-in">
     <a class="brand" href="#top" aria-label="Zaplecze – strona główna">
       <svg viewBox="0 0 28 28" aria-hidden="true">
@@ -1117,6 +1125,7 @@ footer.band {
     <nav aria-label="Nawigacja główna">
       <ul class="nav-links">
         <li><a href="#jak">Jak zaczynamy</a></li>
+        <li><a href="#autopilot">Autopilot</a></li>
         <li><a href="#co-robie">Ochrona</a></li>
         <li><a href="#raport">Raport</a></li>
         <li><a href="#pakiety">Ceny</a></li>
@@ -1128,67 +1137,19 @@ footer.band {
   </div>
 </div>
 
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow"><span class="dot ok"></span>Zielonka · okolice Warszawy · zdalnie cała Polska</div>
-      <h1>Bezpieczeństwo IT <span class="em">na autopilocie</span> dla małych i średnich biur</h1>
-      <p class="hero-lead">Zabezpieczam Wasze biuro raz, porządnie. Potem wszystko pilnuje się samo — od kopii dokumentów po ochronę poczty i komputerów. Raz w miesiącu dostajecie jedną czytelną stronę, co zostało zatrzymane.</p>
-      <div class="hero-cta">
-        <a class="btn primary" href="#kontakt">Umów bezpłatny przegląd</a>
-        <a class="btn" href="#pakiety">Zobacz ceny</a>
-      </div>
-      <div class="trust-row">
-        <div>
-          <b>7 lat praktyki</b>
-          <span>w systemach o wysokim bezpieczeństwie</span>
-        </div>
-        <div>
-          <b>Jedna osoba</b>
-          <span>która zna Wasze biuro, bez infolinii</span>
-        </div>
-        <div>
-          <b>Miesiąc umowy</b>
-          <span>pełne hasła i spisy zawsze u Was</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-art">
-      <div class="art-frame">
-        <img src="img/hero-office.jpg" alt="Spokojne stanowisko pracy w małym biurze pod szklaną osłoną, połączone z kopią w biurze i bezpiecznym sejfem poza firmą" fetchpriority="high">
-        <div class="float-pill"><span class="pulse" aria-hidden="true"></span>Dokumenty i kopie pod codzienną opieką</div>
-      </div>
-
-      <div class="story-card">
-        <div class="story-tabs" role="tablist" aria-label="Zobacz, jak to działa w codziennych sytuacjach">
-          <button type="button" class="stab active" role="tab" aria-selected="true" data-story="awaria">Padnie komputer</button>
-          <button type="button" class="stab" role="tab" aria-selected="false" data-story="faktura">Fałszywa faktura</button>
-          <button type="button" class="stab" role="tab" aria-selected="false" data-story="odejscie">Odejście pracownika</button>
-        </div>
-        <div class="story-answer" id="storyAnswer" aria-live="polite">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
-          <span>Pliki czekają w dwóch bezpiecznych miejscach — w biurze i poza nim. Odtwarzamy stanowisko zwykle w kilkanaście minut, bez utraty dokumentów.</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main>
-
-<section class="band about-band" id="jak">
+<header class="hero" id="jak">
   <div class="wrap">
-    <div class="about-grid" data-reveal>
-      <div class="about-photo">
-        <img src="img/przeglad-biura.jpg" alt="Poranne spotkanie w jasnym biurze przy kawie z listą kontrolną przeglądu bezpieczeństwa" loading="lazy">
-      </div>
+    <div class="about-grid">
       <div class="about-copy">
-        <div class="eyebrow"><span class="dot"></span>Kto za tym stoi</div>
-        <h2>Jedna osoba, która <span class="em">zna Wasze biuro</span></h2>
-        <p>Od 7 lat utrzymuję systemy objęte najwyższymi rygorami poufności, ciągłości działania i formalnymi audytami — o bezpieczeństwie rozmawiamy poważnie, bez półśrodków.</p>
+        <div class="eyebrow"><span class="dot ok"></span>Bezpieczeństwo IT na autopilocie · małe i średnie biura</div>
+        <h1>Jedna osoba, która <span class="em">zna Wasze biuro</span></h1>
+        <p class="hero-lead">Od 7 lat utrzymuję systemy objęte najwyższymi rygorami poufności, ciągłości działania i formalnymi audytami — o bezpieczeństwie rozmawiamy poważnie, bez półśrodków.</p>
         <p>Mieszkam w Zielonce, więc do biur w okolicy podjeżdżam szybko. Na pierwsze, bezpłatne spotkanie możemy usiąść przy kawie: sprawdzimy, gdzie kryją się największe ryzyka, a jeśli zechcecie, pokażę na żywo, jak wygląda prawdziwe zatrzymanie ataku.</p>
-        <div class="area-chips" aria-label="Obszar działania">
+        <div class="hero-cta" style="margin-top:24px;margin-bottom:20px">
+          <a class="btn primary" href="#kontakt">Umów bezpłatny przegląd</a>
+          <a class="btn" href="#pakiety">Zobacz ceny</a>
+        </div>
+        <div class="area-chips" aria-label="Obszar działania" style="margin-top:0">
           <span>Zielonka</span>
           <span>Marki</span>
           <span>Ząbki</span>
@@ -1198,9 +1159,14 @@ footer.band {
           <span class="remote">Zdalnie · cała Polska</span>
         </div>
       </div>
+
+      <div class="art-frame">
+        <img src="img/przeglad-biura.jpg" alt="Poranne spotkanie w jasnym biurze przy kawie z listą kontrolną przeglądu bezpieczeństwa" fetchpriority="high">
+        <div class="float-pill"><span class="pulse" aria-hidden="true"></span>Bezpłatny przegląd · 60 min w biurze lub zdalnie</div>
+      </div>
     </div>
 
-    <ol class="timeline" data-reveal>
+    <ol class="timeline">
       <li>
         <span class="step-n">1</span>
         <b>Bezpłatny przegląd</b>
@@ -1222,6 +1188,51 @@ footer.band {
         <p>Jedna czytelna strona: co zatrzymane, co zaktualizowane i czy kopie działają.</p>
       </li>
     </ol>
+  </div>
+</header>
+
+<main>
+
+<section class="band about-band" id="autopilot">
+  <div class="wrap hero-grid">
+    <div data-reveal>
+      <div class="eyebrow"><span class="dot"></span>Jak działa ochrona na co dzień</div>
+      <h2>Bezpieczeństwo IT <span class="em">na autopilocie</span> dla małych i średnich biur</h2>
+      <p class="hero-lead">Zabezpieczam Wasze biuro raz, porządnie. Potem wszystko pilnuje się samo — od kopii dokumentów po ochronę poczty i komputerów. Raz w miesiącu dostajecie jedną czytelną stronę, co zostało zatrzymane.</p>
+      <div class="trust-row">
+        <div>
+          <b>7 lat praktyki</b>
+          <span>w systemach o wysokim bezpieczeństwie</span>
+        </div>
+        <div>
+          <b>Jedna osoba</b>
+          <span>która zna Wasze biuro, bez infolinii</span>
+        </div>
+        <div>
+          <b>Miesiąc umowy</b>
+          <span>pełne hasła i spisy zawsze u Was</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-art" data-reveal>
+      <div class="art-frame">
+        <img src="img/hero-office.jpg" alt="Spokojne stanowisko pracy w małym biurze pod szklaną osłoną, połączone z kopią w biurze i bezpiecznym sejfem poza firmą" loading="lazy">
+        <div class="float-pill"><span class="pulse" aria-hidden="true"></span>Dokumenty i kopie pod codzienną opieką</div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-tabs" role="tablist" aria-label="Zobacz, jak to działa w codziennych sytuacjach">
+          <button type="button" class="stab active" role="tab" aria-selected="true" data-story="awaria">Padnie komputer</button>
+          <button type="button" class="stab" role="tab" aria-selected="false" data-story="faktura">Fałszywa faktura</button>
+          <button type="button" class="stab" role="tab" aria-selected="false" data-story="odejscie">Odejście pracownika</button>
+        </div>
+        <div class="story-answer" id="storyAnswer" aria-live="polite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+          <span>Pliki czekają w dwóch bezpiecznych miejscach — w biurze i poza nim. Odtwarzamy stanowisko zwykle w kilkanaście minut, bez utraty dokumentów.</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
