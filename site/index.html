@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Zaplecze, opieka IT</title>
+<title>Zaplecze, bezpieczeństwo IT dla małych biur</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -88,6 +88,19 @@ nav ul a:hover{color:var(--ink)}
 .mini b{display:block}
 .bonus .price{color:#fff}
 .bonus .price small,.bonus .who{color:#ffe1ec}
+.report-wrap{align-items:center}
+.soft-ink{color:var(--soft)}
+.report{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:0 18px 40px -24px rgba(6,34,46,.45)}
+.report figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:3px solid var(--pink);padding-bottom:10px;margin-bottom:6px}
+.report figcaption b{font-family:"Space Grotesk",sans-serif;font-size:19px}
+.report figcaption span{color:var(--soft);font-size:14px}
+.report dl{display:grid;grid-template-columns:minmax(0,1fr) max-content;margin:0}
+.report dt,.report dd{padding:9px 0;border-bottom:1px solid var(--line)}
+.report dd{margin:0;text-align:right;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px}
+.report dd small{font-family:Inter,sans-serif;font-weight:400;font-size:13px;color:var(--soft)}
+.report dd.ok{color:light-dark(#0b7a4b,#5fd6a0)}
+.report .todo{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:light-dark(#ffe1ec,#3a1424);font-size:15px}
+.report .todo b{color:var(--pink)}
 details{border-bottom:1px solid var(--line);padding:14px 0}
 summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
 details p{margin-top:10px}
@@ -117,8 +130,9 @@ footer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px
    <a class="logo" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="2" width="18" height="24" rx="3" fill="currentColor"/><rect x="8" y="6" width="12" height="3" rx="1" fill="var(--bg)"/><rect x="8" y="12" width="12" height="3" rx="1" fill="var(--bg)"/><circle cx="17" cy="21" r="2" fill="#ff2e7e"/></svg>Zaplecze</a>
    <ul>
     <li><a href="#co-robie">Co robię</a></li>
-    <li><a href="#pakiety">Pakiety</a></li>
-    <li><a href="#ai">AI w biurze</a></li>
+    <li><a href="#raport">Raport</a></li>
+    <li><a href="#pakiety">Ceny</a></li>
+    <li><a href="#ai">Automatyzacja</a></li>
     <li><a href="#jak">Jak to działa</a></li>
     <li><a href="#pytania">Pytania</a></li>
     <li><a href="#kontakt">Kontakt</a></li>
@@ -126,10 +140,10 @@ footer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px
   </nav>
   <div class="top" id="top">
    <div>
-    <h1>Kopie zapasowe, bezpieczeństwo i pomoc IT dla małych biur</h1>
+    <h1>Bezpieczeństwo IT na autopilocie dla małych biur</h1>
    </div>
    <div>
-    <p class="lead">Dbam o to, żeby Wasze dane przetrwały awarię, kradzież laptopa i atak ransomware, a komputery po prostu działały. Za stałą miesięczną kwotę.</p>
+    <p class="lead">Zabezpieczam Wasze biuro raz, porządnie. Potem automatyczny nadzór pilnuje go codziennie: wyłapuje podejrzane logowania i ataki, instaluje aktualizacje i sprawdza, czy kopie da się odtworzyć. Co miesiąc dostajecie raport, co zostało zatrzymane.</p>
     <div class="cta"><a class="btn main" href="#kontakt">Umów bezpłatny przegląd</a><a class="btn" href="#pakiety">Zobacz ceny</a></div>
    </div>
   </div>
@@ -146,8 +160,7 @@ footer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px
     <li>Rano komputer nie wstaje. Dysk padł, a z nim wszystkie pliki.</li>
     <li>Ktoś kliknął link w mailu „od kuriera” i wirus zaszyfrował dokumenty.</li>
     <li>Kawa na laptopie albo burza, która spaliła komputer i router.</li>
-    <li>Pracownik skasował folder z fakturami i opróżnił kosz.</li>
-   </ul>
+    <li>Pracownik skasował folder z fakturami i opróżnił kosz.</li>   </ul>
    <div class="quote-cta">
     <p>To nie jest pytanie „czy”, tylko „kiedy”. W której grupie jest Wasze biuro?</p>
     <a class="btn main" href="#kontakt">Sprawdźmy za darmo</a>
@@ -158,38 +171,38 @@ footer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px
 
 <section class="band" id="co-robie">
  <div class="wrap">
-  <h2>Trzy rzeczy, które robię dobrze</h2>
+  <h2>Bezpieczeństwo, które pilnuje się samo</h2>
   <div class="grid3">
    <div class="pillar">
-    <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="6" width="32" height="32" rx="6" fill="#ff2e7e"/><rect x="12" y="13" width="20" height="4" rx="2" fill="#fff"/><rect x="12" y="20" width="20" height="4" rx="2" fill="#fff"/><rect x="12" y="27" width="12" height="4" rx="2" fill="#fff"/></svg>
-    <h3>Kopie zapasowe</h3>
-    <ul>
-     <li>Zasada 3-2-1: trzy kopie, dwa nośniki, jedna poza biurem</li>
-     <li>Kopia poza biurem szyfrowana przed wysłaniem, klucz zostaje u Was</li>
-     <li>Kopie, których ransomware nie skasuje</li>
-     <li>Próba odtworzenia co kwartał, z wynikiem na piśmie</li>
-     <li>Kopia poczty i plików z Microsoft 365 albo Google</li>
-    </ul>
-   </div>
-   <div class="pillar">
     <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4 L38 10 V22 C38 32 31 38 22 41 C13 38 6 32 6 22 V10 Z" fill="#ff2e7e"/><path d="M14 22 L20 28 L30 16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h3>Bezpieczeństwo</h3>
+    <h3>Zabezpieczenie biura</h3>
     <ul>
+     <li>Ochrona przed podmianą numeru konta na fakturze i podszywaniem się pod Waszą domenę</li>
      <li>Logowanie dwuskładnikowe do poczty i chmury</li>
-     <li>Szyfrowanie dysków laptopów na wypadek kradzieży</li>
-     <li>Aktualizacje i ochrona antywirusowa pilnowane centralnie</li>
-     <li>Osobna sieć Wi-Fi dla gości, VPN do pracy z domu</li>
-     <li>Odcięcie dostępów byłym pracownikom tego samego dnia</li>
+     <li>Firmowy menedżer haseł zamiast karteczek</li>
+     <li>Szyfrowanie laptopów, bezpieczny router, osobne Wi-Fi dla gości</li>
+     <li>Kopie zapasowe 3-2-1, których ransomware nie skasuje</li>
     </ul>
    </div>
    <div class="pillar">
-    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="#ff2e7e"/><path d="M22 12 V22 L29 26" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h3>Wsparcie</h3>
+    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="#ff2e7e"/><circle cx="22" cy="22" r="9" fill="none" stroke="#fff" stroke-width="4"/><circle cx="22" cy="22" r="3" fill="#fff"/></svg>
+    <h3>Nadzór na autopilocie</h3>
     <ul>
+     <li>Wykrywanie podejrzanych logowań, nowych kont administratora i masowego szyfrowania plików</li>
+     <li>Aktualizacje instalowane automatycznie</li>
+     <li>Automatyczna próba odtworzenia kopii, z wynikiem w raporcie</li>
+     <li>Odejście pracownika: wszystkie dostępy odcięte jednym kliknięciem</li>
+     <li>Alerty trafiają do mnie, nie do Was</li>
+    </ul>
+   </div>
+   <div class="pillar">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="9" width="32" height="24" rx="4" fill="#ff2e7e"/><path d="M10 14 L22 23 L34 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="33" r="7" fill="#06222e"/><path d="M34 29 V33.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="34" cy="36.5" r="1.4" fill="#fff"/></svg>
+    <h3>Ludzie i wsparcie</h3>
+    <ul>
+     <li>Test phishingowy: kontrolowany fałszywy mail i krótkie szkolenie, bez wytykania palcami</li>
      <li>Jedna osoba, która zna Wasze biuro. Bez infolinii</li>
      <li>Pomoc zdalna pn–pt 16–20 i w soboty 9–13</li>
-     <li>Gdy biuro stoi: odpowiedź tego samego dnia</li>
-     <li>Monitoring, który zgłasza problem, zanim go zauważycie</li>
+     <li>Pomoc przy ankietach bezpieczeństwa od większych kontrahentów</li>
      <li>Spis sprzętu, kont i haseł zawsze do Waszej dyspozycji</li>
     </ul>
    </div>
@@ -197,36 +210,58 @@ footer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px
  </div>
 </section>
 
+<section class="band" id="raport" style="padding-top:0">
+ <div class="wrap two report-wrap">
+  <div>
+   <h2>Co miesiąc wiecie, za co płacicie</h2>
+   <p>Bezpieczeństwo dobrze działa wtedy, gdy nic się nie dzieje. Dlatego co miesiąc dostajecie raport na jedną stronę: co automaty zatrzymały, co zostało zaktualizowane i czy kopie da się odtworzyć.</p>
+   <p class="soft-ink">Bez żargonu. Jeśli coś wymaga Waszej decyzji, jest wyraźnie zaznaczone.</p>
+  </div>
+  <figure class="report" aria-label="Przykładowy raport miesięczny">
+   <figcaption><b>Raport bezpieczeństwa</b><span>listopad · przykład</span></figcaption>
+   <dl>
+    <dt>Podejrzane logowania zablokowane</dt><dd>14</dd>
+    <dt>Maile podszywające się pod Waszą domenę odrzucone</dt><dd>3</dd>
+    <dt>Aktualizacje zainstalowane</dt><dd>37</dd>
+    <dt>Próba odtworzenia kopii</dt><dd class="ok">OK · 12 min</dd>
+    <dt>Aktywne konta byłych pracowników</dt><dd class="ok">0</dd>
+    <dt>Test phishingowy: kliknęło</dt><dd>2 z 8 <small>(w sierpniu 5)</small></dd>
+   </dl>
+   <p class="todo"><b>Do decyzji:</b> laptop w recepcji ma Windows bez wsparcia, wymiana do marca.</p>
+  </figure>
+ </div>
+</section>
+
 <section class="band" id="pakiety" style="padding-top:0">
  <div class="wrap">
-  <h2>Dwa pakiety, stała cena co miesiąc</h2>
+  <h2>Najpierw zabezpieczenie, potem stały nadzór</h2>
   <div class="grid2">
    <article class="card">
-    <h3>Opieka IT Podstawowa</h3>
-    <div class="who">do 5 stanowisk</div>
-    <div class="price">od 500 zł <small>/ mies.</small></div>
+    <h3>Start: zabezpieczenie biura</h3>
+    <div class="who">jednorazowo, 1–2 tygodnie</div>
+    <div class="price">od 1500 zł</div>
     <ul>
-     <li>Kopie zapasowe 3-2-1 z próbą odtworzenia co kwartał</li>
-     <li>Aktualizacje, antywirus i szyfrowanie laptopów</li>
-     <li>Logowanie dwuskładnikowe do poczty</li>
-     <li>Monitoring z alertami i VPN do pracy z domu</li>
+     <li>Ochrona poczty i domeny przed podszywaniem się</li>
+     <li>Logowanie dwuskładnikowe i menedżer haseł dla wszystkich</li>
+     <li>Ustawienia bezpieczeństwa Microsoft 365 albo Google</li>
+     <li>Szyfrowanie laptopów, router i Wi-Fi dla gości</li>
+     <li>Kopie zapasowe 3-2-1 i pierwszy test phishingowy ze szkoleniem</li>
+    </ul>
+   </article>
+   <article class="card">
+    <h3>Bezpieczne biuro</h3>
+    <div class="who">abonament, do 10 stanowisk</div>
+    <div class="price">od 800 zł <small>/ mies.</small></div>
+    <ul>
+     <li>Nadzór z alertami przez całą dobę</li>
+     <li>Automatyczne aktualizacje i automatyczny test kopii</li>
+     <li>Odcinanie dostępów byłym pracownikom jednym kliknięciem</li>
+     <li>Test phishingowy co kwartał i raport co miesiąc</li>
      <li>Pomoc zdalna pn–pt 16–20 i w soboty 9–13</li>
     </ul>
    </article>
-   <article class="card">
-    <h3>Opieka IT Rozszerzona</h3>
-    <div class="who">6–15 stanowisk</div>
-    <div class="price">od 1000 zł <small>/ mies.</small></div>
-    <ul>
-     <li>Wszystko z pakietu Podstawowego</li>
-     <li>Serwer lub dysk sieciowy (NAS) w biurze</li>
-     <li>Sieć i Wi-Fi z osobną siecią dla gości</li>
-     <li>Konta i uprawnienia pracowników, porządek w folderach</li>
-     <li>Wizyta na miejscu raz w miesiącu i raport co kwartał</li>
-    </ul>
-   </article>
   </div>
-  <p class="note">Ceny są orientacyjne i zależą od liczby stanowisk i stanu sprzętu. Wdrożenie jednorazowo od 1000 zł. Sprzęt i licencje kupujecie na siebie, bez mojej marży. Dokładną kwotę dostajecie po bezpłatnym przeglądzie.</p>
+  <p class="note">Ceny są orientacyjne. Start dla 6–15 stanowisk od 3000 zł, abonament powyżej 10 stanowisk +60 zł za każde kolejne. Sprzęt i licencje kupujecie na siebie, bez mojej marży. Dokładną kwotę dostajecie po bezpłatnym przeglądzie.</p>
  </div>
 </section>
 
@@ -234,10 +269,10 @@ footer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px
  <div class="wrap">
   <div class="bonus-head">
    <div>
-    <div class="badge">Bonus dla klientów opieki IT</div>
-    <h2>AI, które odrabia nudną robotę w Waszym biurze</h2>
+    <div class="badge">Bonus dla klientów abonamentu</div>
+    <h2>Automatyzacja i AI, które odrabiają nudną robotę</h2>
    </div>
-   <p>Nie gotowy czat dla wszystkich, tylko automatyzacja ustawiona pod Waszą branżę i Wasze dokumenty. Zaczynamy od jednej czynności, która zjada najwięcej godzin, i robimy z niej pracę na kilka kliknięć. Działa na serwerze w biurze, więc dokumenty klientów nie trafiają do zewnętrznych usług.</p>
+   <p>Skoro automaty i tak pilnują Waszego IT, mogą też odciążyć ludzi. Ustawiam automatyzację pod Waszą branżę i Wasze dokumenty: zaczynamy od jednej czynności, która zjada najwięcej godzin, i robimy z niej pracę na kilka kliknięć. AI działa na serwerze w biurze, więc dokumenty klientów nie trafiają do zewnętrznych usług.</p>
   </div>
   <div class="trades">
    <article class="trade">
@@ -280,8 +315,8 @@ footer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px
     <li><b>Kolejne</b>, gdy pierwsza oszczędza czas</li>
    </ol>
    <div class="bonus-price">
-    <div class="price">od 8000 zł <small>wdrożenie</small></div>
-    <div class="who">plus sprzęt po kosztach, opieka od 300 zł / mies. Pokaz bezpłatny dla klientów opieki IT.</div>
+    <div class="price">od 3000 zł <small>wdrożenie</small></div>
+    <div class="who">Automatyzacja z lokalnym AI od 8000 zł plus sprzęt po kosztach. Utrzymanie od 300 zł / mies. Pokaz bezpłatny.</div>
    </div>
   </div>
   <p class="note">AI przygotowuje szkice i wyciąga dane. Ostateczną decyzję i podpis zawsze zostawia człowiekowi.</p>
@@ -292,10 +327,10 @@ footer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px
  <div class="wrap">
   <h2>Jak to działa</h2>
   <ol class="steps">
-   <li><b>Bezpłatny przegląd</b><span class="soft">60 minut. Sprawdzam kopie, hasła, aktualizacje i sieć. Dostajecie listę ryzyk od najpoważniejszego.</span></li>
-   <li><b>Plan i stała cena</b><span class="soft">Jedna kwota miesięcznie. Bez liczenia godzin i niespodzianek na rachunku.</span></li>
-   <li><b>Wdrożenie</b><span class="soft">Zwykle 1–2 tygodnie, wieczorami i w soboty, żeby nie przerywać Wam pracy.</span></li>
-   <li><b>Opieka</b><span class="soft">Kopie i aktualizacje pilnuje automat, a ja sprawdzam alerty codziennie.</span></li>
+   <li><b>Bezpłatny przegląd</b><span class="soft">60 minut. Sprawdzam pocztę, hasła, kopie, aktualizacje i sieć. Dostajecie listę ryzyk od najpoważniejszego.</span></li>
+   <li><b>Zabezpieczenie</b><span class="soft">Zwykle 1–2 tygodnie, wieczorami i w soboty, żeby nie przerywać Wam pracy.</span></li>
+   <li><b>Nadzór na autopilocie</b><span class="soft">Automaty pilnują biura codziennie, alerty trafiają do mnie. Stała kwota, bez liczenia godzin.</span></li>
+   <li><b>Raport co miesiąc</b><span class="soft">Jedna strona: co zatrzymane, co zaktualizowane, co do decyzji.</span></li>
   </ol>
  </div>
 </section>
@@ -309,8 +344,10 @@ footer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px
   </div>
   <div>
    <h2>Pytania</h2>
+   <details><summary>Jesteśmy małą firmą. Kto by nas atakował?</summary><p>Większość ataków nie jest wymierzona w konkretną firmę. Automaty rozsyłają fałszywe maile i zgadują hasła do tysięcy skrzynek naraz, a małe biura są łatwym celem, bo rzadko ktoś je pilnuje.</p></details>
+   <details><summary>Co to jest test phishingowy? Czy nie zawstydzi pracowników?</summary><p>Wysyłam kontrolowany, nieszkodliwy mail udający np. kuriera i sprawdzam, kto kliknie. Wyniki omawiamy ogólnie, bez wskazywania osób palcem, a potem krótkie szkolenie. Po kilku testach klika wyraźnie mniej osób.</p></details>
+   <details><summary>Kontrahent przysłał nam ankietę bezpieczeństwa. Pomożesz?</summary><p>Tak. Większe firmy coraz częściej sprawdzają dostawców pod kątem bezpieczeństwa. Pomagam wypełnić ankietę i wdrożyć to, czego brakuje.</p></details>
    <details><summary>Mamy już kopię na dysku USB. To nie wystarczy?</summary><p>Dysk podpięty na stałe zaszyfruje ransomware razem z komputerem, a pożar czy kradzież zabierze oba naraz. Dlatego jedna kopia zawsze leży poza biurem i jest odporna na skasowanie.</p></details>
-   <details><summary>Czy kopia w chmurze jest bezpieczna?</summary><p>Pliki są szyfrowane na Waszym serwerze, zanim wyjdą z biura. Dostawca chmury widzi tylko zaszyfrowane dane, a klucz zostaje u Was i w spisie haseł.</p></details>
    <details><summary>Kiedy jesteś dostępny?</summary><p>Zgłoszenia przyjmuję całą dobę mailem. Pracuję pn–pt 16–20 i w soboty 9–13. Gdy biuro stoi, odpowiadam tego samego dnia i naprawiam zdalnie wieczorem.</p></details>
    <details><summary>Czy muszę wymieniać komputery?</summary><p>Zwykle nie. Na przeglądzie powiem, co działa, a co warto wymienić, i dlaczego.</p></details>
    <details><summary>Jak długo trwa umowa?</summary><p>Na czas nieokreślony z miesięcznym wypowiedzeniem. Przy odejściu dostajecie wszystkie hasła i dokumentację.</p></details>
