@@ -12,6 +12,10 @@ Na żywo: https://zaplecze.koteuaki.cc (oznaczona `noindex` do czasu podania pra
 | `deploy/nginx-zaplecze.conf` | konfiguracja nginx w kontenerze (`/etc/nginx/sites-available/zaplecze`) |
 | `deploy/traefik-zaplecze.yml` | trasa Traefika (`/etc/traefik/conf.d/zaplecze.yml` na CT105) |
 | `deploy/deploy.sh` | wgrywa `site/index.html` na serwer i sprawdza stronę publicznie |
+| `docs/` | oferta, checklista przeglądu, wzór umowy, stack i cennik, pozyskiwanie klientów, scenariusz demo |
+| `demo/` | skrypty demo bezpieczeństwa: GoPhish + Mailpit (CT116), agent Wazuh, reguła „ransomware”, atak i reset |
+
+Hasła do paneli demo nie są w repo (leżą w `/root` na CT116 i CT117, patrz `docs/05_demo_bezpieczenstwo.md`).
 
 ## Gdzie to działa
 ```

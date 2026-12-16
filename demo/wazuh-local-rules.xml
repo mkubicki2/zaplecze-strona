@@ -1,0 +1,15 @@
+
+<!-- Zaplecze demo: udawany ransomware w /srv/faktury -->
+<group name="ransomware,zaplecze_demo,">
+  <rule id="100200" level="10">
+    <if_sid>554</if_sid>
+    <field name="file" type="pcre2">\.zaszyfrowane$</field>
+    <description>Podejrzany plik zaszyfrowany: $(file)</description>
+  </rule>
+  <rule id="100201" level="14" frequency="5" timeframe="120">
+    <if_matched_sid>100200</if_matched_sid>
+    <same_location />
+    <description>RANSOMWARE: masowe szyfrowanie plików na komputerze $(agent.name)</description>
+    <mitre><id>T1486</id></mitre>
+  </rule>
+</group>
