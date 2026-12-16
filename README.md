@@ -1,17 +1,18 @@
 # Zaplecze - strona
 
 Strona oferty „Zaplecze": kopie zapasowe, bezpieczeństwo i wsparcie IT dla małych biur, z AI w biurze jako bonusem.
-Jeden statyczny plik HTML, bez builda i bez zależności (poza fontami Google).
+Statyczny HTML + grafiki w `site/img/`, bez builda i bez zależności JS (poza fontami Google).
 
 Na żywo: https://zaplecze.koteuaki.cc (oznaczona `noindex` do czasu podania prawdziwych danych kontaktowych).
 
 ## Struktura
 | Ścieżka | Co to jest |
 |---|---|
-| `site/index.html` | cała strona (HTML, CSS, rysunek SVG generowany w JS) |
+| `site/index.html` | cała strona (HTML, CSS, lekki JS, JSON-LD) |
+| `site/img/` | autorskie grafiki sekcji (`hero-office.jpg`, `ochrona-biura.jpg`, `automatyzacja-ai.jpg`, `przeglad-biura.jpg`) |
 | `deploy/nginx-zaplecze.conf` | konfiguracja nginx w kontenerze (`/etc/nginx/sites-available/zaplecze`) |
 | `deploy/traefik-zaplecze.yml` | trasa Traefika (`/etc/traefik/conf.d/zaplecze.yml` na CT105) |
-| `deploy/deploy.sh` | wgrywa `site/index.html` na serwer i sprawdza stronę publicznie |
+| `deploy/deploy.sh` | wgrywa `site/` (HTML + grafiki) na serwer i sprawdza stronę publicznie |
 | `docs/` | oferta, checklista przeglądu, wzór umowy, stack i cennik, pozyskiwanie klientów, scenariusz demo |
 | `demo/` | skrypty demo bezpieczeństwa: GoPhish + Mailpit (CT116), agent Wazuh, reguła „ransomware”, atak i reset |
 
