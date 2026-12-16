@@ -34,5 +34,7 @@ Internet -> Cloudflare (tunel, zaplecze.koteuaki.cc)
 
 ## Do zrobienia przed startem
 - Nazwa firmy i własna domena (zamiast `zaplecze.koteuaki.cc`).
-- Telefon i e-mail w sekcji Kontakt, potem usunięcie `<meta name="robots" content="noindex, nofollow">`.
+- Telefon i e-mail w sekcji Kontakt (klikalne `tel:` i `mailto:`) oraz w danych strukturalnych JSON-LD.
+- Uzupełnienie docelowej domeny w `canonical`, `og:url`, `og:image` (grafika 1200×630) oraz usunięcie `<meta name="robots" content="noindex, nofollow">`.
+- Dodanie `robots.txt` i `sitemap.xml` (wraz z ich wdrażaniem w `deploy/deploy.sh`) oraz podpięcie Google Search Console i Profilu Firmy w Google.
 - Włączenie „Always Use HTTPS" w Cloudflare.
